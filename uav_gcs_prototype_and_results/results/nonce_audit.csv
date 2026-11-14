@@ -1,0 +1,7 @@
+arm,frames_per_direction,nonces_unique_within_direction,nonces_disjoint_between_directions
+A,20000,True,True
+B,20000,True,True
+C,20000,True,True
+D,20000,True,True
+E,20000,True,True
+F,20000,True,True
