@@ -1,0 +1,6 @@
+config,frame_B,overhead_pct,bytes_per_s_at_50,kbit_per_s,fits_57k6,fits_1M
+Baseline MAVLink2 signing (per packet),53,32.5,2650,21.2,True,True
+AEAD data path (all arms),65,62.5,3250,26.0,True,True
+Ed25519 per packet + AEAD,129,222.5,6450,51.6,False,True
+ML-DSA-65 per packet + AEAD,3374,8335.0,168700,1349.6,False,False
+Hybrid sig per packet + AEAD,3438,8495.0,171900,1375.2,False,False

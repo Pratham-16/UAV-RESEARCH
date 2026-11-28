@@ -1,0 +1,14 @@
+Verifpal 1.6.7 - https://verifpal.com
+ Verifpal * Verification initiated for 's6_forward_secrecy_sigkeys.vp' at 06:21:01 AM.
+     Info . Analyzing 2 parallel sessions per principal; per-session values and principals are suffixed #2.
+     Info . Attacker is configured as active.
+
+--------------------------------------------------
+ Verifpal * Verification completed for 's6_forward_secrecy_sigkeys.vp' at 06:21:43 AM in 42.37s.
+
+     PASS + confidentiality? m_u  [search exhausted at 2 sessions]
+     PASS + confidentiality? m_g  [search exhausted at 2 sessions]
+
+--------------------------------------------------
+     PASS + All 2 queries pass.
+ Verifpal * Thank you for using Verifpal.

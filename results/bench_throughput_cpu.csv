@@ -1,0 +1,4 @@
+config,sustained_msgs_per_s_median,cpu_pct_at_50msgs_both_endpoints
+AES-256-GCM,191581,0.61
+ChaCha20-Poly1305,124004,0.73
+Baseline MAVLink2 signing,181636,0.68

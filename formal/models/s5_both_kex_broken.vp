@@ -1,0 +1,87 @@
+// UAV-GCS hybrid post-quantum handshake (research prototype). Scenario: S5 SANITY: DH and KEM both broken
+// Both key-exchange halves broken; confidentiality must FAIL (checks the model is sensitive).
+attacker[active]
+
+principal UAV[
+	knows public suite_weak, info, lab_u, lab_g, ad_data
+	knows private uav_skc, uav_skq
+	uav_pkc = PUBKEY(uav_skc)
+	uav_pkq = PUBKEY(uav_skq)
+]
+
+principal GCS[
+	knows public info, lab_u, lab_g, ad_data
+	knows private gcs_skc, gcs_skq
+	gcs_pkc = PUBKEY(gcs_skc)
+	gcs_pkq = PUBKEY(gcs_skq)
+]
+
+// Long-term identities are provisioned out of band (assumption A1): guarded.
+UAV -> GCS: [uav_pkc], [uav_pkq]
+GCS -> UAV: [gcs_pkc], [gcs_pkq]
+
+principal UAV[
+	generates x_u, dk_u, n_u, suite
+	gx_u = PUBKEY[weak from phase 0](x_u)
+	ek_u = PUBKEY(dk_u)
+	leaks dk_u
+]
+
+// M1 (unguarded: the attacker may modify any field, including the suite)
+UAV -> GCS: suite, n_u, gx_u, ek_u
+
+principal GCS[
+	generates x_g, n_g, r, n_fg, n_dg, m_g
+	gx_g = PUBKEY[weak from phase 0](x_g)
+	ss_k, ct = KEM_ENCAP(ek_u, r)
+	ss_dh = DH_KEX(gx_u, x_g)
+	th1 = HASH(CONCAT(suite, n_u, gx_u, ek_u), CONCAT(n_g, gx_g, ct), CONCAT(uav_pkc, gcs_pkc))
+	k_ug, k_gu, k_fin = HKDF(th1, CONCAT(ss_dh, ss_k), info)
+	sig_gc = SIGN(gcs_skc, th1)
+	sig_gq = SIGN(gcs_skq, th1)
+	fin_g = AEAD_ENC(k_gu, n_fg, MAC(k_fin, CONCAT(lab_g, th1)), th1)
+]
+
+// M2
+GCS -> UAV: n_g, gx_g, ct, sig_gc, sig_gq, n_fg, fin_g
+
+principal UAV[
+	u_th1 = HASH(CONCAT(suite, n_u, gx_u, ek_u), CONCAT(n_g, gx_g, ct), CONCAT(uav_pkc, gcs_pkc))
+	_ = SIGNVERIF(gcs_pkc, u_th1, sig_gc)?
+	_ = SIGNVERIF(gcs_pkq, u_th1, sig_gq)?
+	u_ss_dh = DH_KEX(gx_g, x_u)
+	u_ss_k = KEM_DECAP(dk_u, ct)
+	u_kug, u_kgu, u_kfin = HKDF(u_th1, CONCAT(u_ss_dh, u_ss_k), info)
+	u_fg = AEAD_DEC(u_kgu, n_fg, fin_g, u_th1)?
+	_ = ASSERT(u_fg, MAC(u_kfin, CONCAT(lab_g, u_th1)))?
+	u_th2 = HASH(u_th1, sig_gc, sig_gq, fin_g)
+	sig_uc = SIGN(uav_skc, u_th2)
+	sig_uq = SIGN(uav_skq, u_th2)
+	generates n_fu, n_du, m_u
+	fin_u = AEAD_ENC(u_kug, n_fu, MAC(u_kfin, CONCAT(lab_u, u_th2)), u_th2)
+	e_u = AEAD_ENC(u_kug, n_du, m_u, ad_data)
+]
+
+// M3 plus the first application frame
+UAV -> GCS: sig_uc, sig_uq, n_fu, fin_u, n_du, e_u
+
+principal GCS[
+	g_th2 = HASH(th1, sig_gc, sig_gq, fin_g)
+	_ = SIGNVERIF(uav_pkc, g_th2, sig_uc)?
+	_ = SIGNVERIF(uav_pkq, g_th2, sig_uq)?
+	g_fu = AEAD_DEC(k_ug, n_fu, fin_u, g_th2)?
+	_ = ASSERT(g_fu, MAC(k_fin, CONCAT(lab_u, g_th2)))?
+	m_u_d = AEAD_DEC(k_ug, n_du, e_u, ad_data)?
+	e_g = AEAD_ENC(k_gu, n_dg, m_g, ad_data)
+]
+
+GCS -> UAV: n_dg, e_g
+
+principal UAV[
+	m_g_d = AEAD_DEC(u_kgu, n_dg, e_g, ad_data)?
+]
+
+queries[
+	confidentiality? m_u
+	confidentiality? m_g
+]

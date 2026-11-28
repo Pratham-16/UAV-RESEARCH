@@ -1,0 +1,18 @@
+Verifpal 1.6.7 - https://verifpal.com
+ Verifpal * Verification initiated for 's7_classical_sig_leaked.vp' at 01:49:17 PM.
+     Info . Attacker is configured as active.
+
+--------------------------------------------------
+ Verifpal * Verification completed for 's7_classical_sig_leaked.vp' at 01:49:26 PM in 9.40s.
+
+     PASS + confidentiality? m_u  [search exhausted at 1 session]
+     PASS + confidentiality? m_g  [search exhausted at 1 session]
+     PASS + authentication? Gcs -> Uav: sig_gq  [search exhausted at 1 session]
+     PASS + authentication? Uav -> Gcs: sig_uq  [search exhausted at 1 session]
+     PASS + authentication? Uav -> Gcs: e_u  [search exhausted at 1 session]
+     PASS + authentication? Gcs -> Uav: e_g  [search exhausted at 1 session]
+     PASS + authentication? Uav -> Gcs: suite  [search exhausted at 1 session]
+
+--------------------------------------------------
+     PASS + All 7 queries pass.
+ Verifpal * Thank you for using Verifpal.

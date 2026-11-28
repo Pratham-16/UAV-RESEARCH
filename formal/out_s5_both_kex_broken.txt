@@ -1,0 +1,68 @@
+Verifpal 1.6.7 - https://verifpal.com
+ Verifpal * Verification initiated for 's5_both_kex_broken.vp' at 06:21:43 AM.
+     Info . Analyzing 2 parallel sessions per principal; per-session values and principals are suffixed #2.
+     Info . Attacker is configured as active.
+     FAIL x confidentiality? m_u (Analysis 1)
+     FAIL x confidentiality? m_g (Analysis 1)
+
+--------------------------------------------------
+ Verifpal * Verification completed for 's5_both_kex_broken.vp' at 06:21:43 AM in 2ms.
+
+  Warning ! Analysis performed under 2 declared weakening assumptions:
+  Warning ! PUBKEY[weak](x_u)
+  Warning ! PUBKEY[weak](x_g)
+
+     FAIL x confidentiality? m_u
+            Attack trace:
+            | 1. Attacker observes e_u on the wire.
+            | 2. Attacker observes suite on the wire.
+            | 3. Attacker observes n_u on the wire.
+            | 4. Attacker observes gx_u on the wire.
+            | 5. Attacker observes ek_u on the wire.
+            | 6. Attacker constructs CONCAT(suite, n_u, gx_u, ek_u).
+            | 7. Attacker observes n_g on the wire.
+            | 8. Attacker observes gx_g on the wire.
+            | 9. Attacker observes ct on the wire.
+            | 10. Attacker constructs CONCAT(n_g, gx_g, ct).
+            | 11. Attacker observes uav_pkc on the wire.
+            | 12. Attacker observes gcs_pkc on the wire.
+            | 13. Attacker constructs CONCAT(uav_pkc, gcs_pkc).
+            | 14. Attacker constructs u_th1.
+            | 15. Attacker breaks gx_g under the declared `weak` assumption, obtaining x_g.
+            | 16. Attacker constructs u_ss_dh.
+            | 17. Attacker is handed dk_u by a leaks declaration in Uav.
+            | 18. Attacker opens ct with dk_u, obtaining u_ss_k.
+            | 19. Attacker constructs CONCAT(u_ss_dh, u_ss_k).
+            | 20. Attacker constructs u_kug.
+            | 21. Attacker observes n_du on the wire.
+            | 22. Attacker opens e_u with u_kug, n_du, obtaining m_u.
+            > m_u (m_u) is obtained by Attacker.
+     FAIL x confidentiality? m_g
+            Attack trace:
+            | 1. Attacker observes e_g on the wire.
+            | 2. Attacker observes suite on the wire.
+            | 3. Attacker observes n_u on the wire.
+            | 4. Attacker observes gx_u on the wire.
+            | 5. Attacker observes ek_u on the wire.
+            | 6. Attacker constructs CONCAT(suite, n_u, gx_u, ek_u).
+            | 7. Attacker observes n_g on the wire.
+            | 8. Attacker observes gx_g on the wire.
+            | 9. Attacker observes ct on the wire.
+            | 10. Attacker constructs CONCAT(n_g, gx_g, ct).
+            | 11. Attacker observes uav_pkc on the wire.
+            | 12. Attacker observes gcs_pkc on the wire.
+            | 13. Attacker constructs CONCAT(uav_pkc, gcs_pkc).
+            | 14. Attacker constructs u_th1.
+            | 15. Attacker breaks gx_g under the declared `weak` assumption, obtaining x_g.
+            | 16. Attacker constructs u_ss_dh.
+            | 17. Attacker is handed dk_u by a leaks declaration in Uav.
+            | 18. Attacker opens ct with dk_u, obtaining u_ss_k.
+            | 19. Attacker constructs CONCAT(u_ss_dh, u_ss_k).
+            | 20. Attacker constructs u_kgu.
+            | 21. Attacker observes n_dg on the wire.
+            | 22. Attacker opens e_g with u_kgu, n_dg, obtaining m_g.
+            > m_g (m_g) is obtained by Attacker.
+
+--------------------------------------------------
+     FAIL x 2 of 2 queries failed.
+ Verifpal * Thank you for using Verifpal.

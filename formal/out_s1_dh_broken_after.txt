@@ -1,0 +1,18 @@
+Verifpal 1.6.7 - https://verifpal.com
+ Verifpal * Verification initiated for 's1_dh_broken_after.vp' at 06:44:57 AM.
+     Info . Analyzing 2 parallel sessions per principal; per-session values and principals are suffixed #2.
+     Info . Attacker is configured as active.
+
+--------------------------------------------------
+ Verifpal * Verification completed for 's1_dh_broken_after.vp' at 06:45:37 AM in 40.10s.
+
+  Warning ! Analysis performed under 2 declared weakening assumptions:
+  Warning ! PUBKEY[weak from phase 1](x_u)
+  Warning ! PUBKEY[weak from phase 1](x_g)
+
+     PASS + confidentiality? m_u  [search exhausted at 2 sessions]
+     PASS + confidentiality? m_g  [search exhausted at 2 sessions]
+
+--------------------------------------------------
+     PASS + All 2 queries pass.
+ Verifpal * Thank you for using Verifpal.

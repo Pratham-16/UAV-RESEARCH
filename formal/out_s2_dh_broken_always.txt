@@ -1,0 +1,27 @@
+Verifpal 1.6.7 - https://verifpal.com
+ Verifpal * Verification initiated for 's2_dh_broken_always.vp' at 06:38:27 AM.
+     Info . Analyzing 2 parallel sessions per principal; per-session values and principals are suffixed #2.
+     Info . Attacker is configured as active.
+
+--------------------------------------------------
+ Verifpal * Verification completed for 's2_dh_broken_always.vp' at 06:44:25 AM in 358.14s.
+
+  Warning ! Analysis performed under 2 declared weakening assumptions:
+  Warning ! PUBKEY[weak](x_u)
+  Warning ! PUBKEY[weak](x_g)
+
+     PASS + confidentiality? m_u  [search exhausted at 2 sessions]
+     PASS + confidentiality? m_g  [search exhausted at 2 sessions]
+     PASS + authentication? Gcs -> Uav: sig_gc  [search exhausted at 2 sessions]
+     PASS + authentication? Gcs -> Uav: sig_gq  [search exhausted at 2 sessions]
+     PASS + authentication? Uav -> Gcs: sig_uc  [search exhausted at 2 sessions]
+     PASS + authentication? Uav -> Gcs: sig_uq  [search exhausted at 2 sessions]
+     PASS + authentication? Uav -> Gcs: e_u  [search exhausted at 2 sessions]
+     PASS + authentication? Gcs -> Uav: e_g  [search exhausted at 2 sessions]
+     PASS + authentication? Uav -> Gcs: suite  [search exhausted at 2 sessions]
+     PASS + freshness? sig_gc  [search exhausted at 2 sessions]
+     PASS + freshness? sig_uc  [search exhausted at 2 sessions]
+
+--------------------------------------------------
+     PASS + All 11 queries pass.
+ Verifpal * Thank you for using Verifpal.

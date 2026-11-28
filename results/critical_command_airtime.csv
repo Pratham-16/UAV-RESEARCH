@@ -1,0 +1,5 @@
+command,frame_B,exceeds_288B_max_frame,airtime_57k6_ms,airtime_1M_ms
+"Emergency cmd (RTL/disarm), AEAD only",65,False,9.0,0.52
+Mission cmd + Ed25519 sig,129,False,17.9,1.03
+Mission cmd + ML-DSA-65 sig,3374,True,468.6,26.99
+Mission cmd + hybrid sig,3438,True,477.5,27.5

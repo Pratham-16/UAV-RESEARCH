@@ -1,0 +1,11 @@
+Verifpal 1.6.7 - https://verifpal.com
+ Verifpal * Verification initiated for 's8_both_sigs_leaked.vp' at 01:51:20 PM.
+     Info . Attacker is configured as active.
+     FAIL x authentication? Uav -> Gcs: sig_uc (Analysis 3)
+     FAIL x authentication? Uav -> Gcs: sig_uq (Analysis 3)
+     FAIL x confidentiality? m_u (Analysis 32)
+     FAIL x authentication? Gcs -> Uav: sig_gc (Analysis 32)
+     FAIL x authentication? Gcs -> Uav: sig_gq (Analysis 32)
+     FAIL x confidentiality? m_g (Analysis 257)
+     FAIL x authentication? Uav -> Gcs: e_u (Analysis 257)
+     FAIL x authentication? Uav -> Gcs: suite (Analysis 257)
