@@ -1,9 +1,0 @@
-operation,median_us,iqr_us
-Ed25519 sign,44.49,9.65
-Ed25519 verify,125.31,8.57
-ML-DSA-65 sign,105.26,11.3
-ML-DSA-65 verify,34.32,2.89
-X25519 exchange,39.4,3.28
-ML-KEM-768 keygen,17.93,0.91
-ML-KEM-768 encaps,13.29,0.92
-ML-KEM-768 decaps,14.99,1.06
