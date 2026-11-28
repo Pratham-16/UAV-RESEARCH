@@ -4,7 +4,7 @@ from proto import *
 import numpy as np
 from cryptography.hazmat.primitives.asymmetric import x25519, ed25519
 
-OUT = "/home/claude/results"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
 os.makedirs(OUT, exist_ok=True)
 U_ID, G_ID, ATT = Identity(), Identity(), Identity()
 
